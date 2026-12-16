@@ -1178,6 +1178,36 @@
 @supports (height: 100dvh){
   @media (max-width: 900px){ .shell{height:100dvh;} }
 }
+/* ===== Agenda (Google) ===== */
+#view-agenda [hidden]{display:none !important;}
+.agd-card{max-width:720px;margin-bottom:18px;}
+.agd-aviso{max-width:720px;margin:0 0 18px;padding:12px 14px;border-radius:10px;background:var(--amber-bg);color:var(--amber);font-size:13px;line-height:1.5;}
+.agd-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
+.agd-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.agd-link{display:inline-flex;align-items:center;text-decoration:none;color:var(--text-primary);font-size:13.5px;}
+.agd-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:end;}
+.agd-campos label{font-size:13px;font-weight:500;color:var(--text-secondary);}
+#view-agenda input:not([type=checkbox]){display:block;width:100%;height:44px;margin-top:6px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);font:inherit;font-size:14px;color:var(--text-primary);background:#fff;}
+#view-agenda input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+.agd-form{margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:12px;background:#FAFAFB;}
+.agd-semana{border:none;margin:18px 0 0;padding:0;}
+.agd-semana legend{font-size:13px;font-weight:500;color:var(--text-secondary);padding:0;margin-bottom:6px;}
+.agd-dia{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--border);font-size:13.5px;}
+.agd-dia>label,.agd-check{display:flex;gap:8px;align-items:flex-start;cursor:pointer;}
+.agd-faixa{min-width:0;display:flex;gap:6px;align-items:center;color:var(--text-secondary);font-size:13px;}
+#view-agenda .agd-faixa input{margin:0;height:40px;min-width:0;flex:1 1 0;padding:0 6px;}
+.agd-check{margin-top:14px;font-size:13px;line-height:1.5;color:var(--text-primary);}
+.agd-check input,.agd-dia>label input{accent-color:var(--accent);margin-top:3px;}
+.agd-erro{margin:14px 0 0;color:var(--red);font-size:13px;}
+.agd-prof{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);font-size:13.5px;}
+.agd-prof b{display:block;font-weight:600;}
+.agd-prof span{color:var(--text-secondary);font-size:12.5px;line-height:1.5;}
+.agd-prof .ruim{color:var(--red);}
+.agd-vazio{padding:18px 0 4px;color:var(--text-secondary);font-size:13.5px;margin:0;}
+body.somente-leitura #agd-fer-form,body.somente-leitura .agd-prof button{display:none !important;}
+body.somente-leitura #view-agenda input{pointer-events:none;}
+@media (max-width:600px){.agd-dia{grid-template-columns:minmax(0,1fr);gap:6px;}.agd-form{padding:14px;}.agd-topo .btn-primary{width:100%;justify-content:center;}}
+
 /* ===== Conexão WhatsApp ===== */
 .wa-status-row{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:#FAFAFB;}
 .wa-status-dot{width:10px;height:10px;border-radius:50%;background:#C4C4CC;flex-shrink:0;}
@@ -1716,6 +1746,10 @@
       <div class="nav-item nav-company-item" data-view="totem" title="Totem e Tablet">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="16" rx="2"/><path d="M10 22h4M12 18v4"/><circle cx="12" cy="13.5" r="1"/></svg>
         <span class="nav-label">Totem e Tablet</span>
+      </div>
+      <div class="nav-item nav-company-item" data-view="agenda" title="Agenda">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+        <span class="nav-label">Agenda</span>
       </div>
       <div class="nav-group-label nav-company-item">Conta</div>
       <div class="nav-item nav-company-item" data-view="conta-dados" title="Dados da empresa">
@@ -2764,6 +2798,72 @@
             <a href="https://www.mercs.com.br/totem/app/" target="_blank" rel="noopener">mercs.com.br/totem/app</a> e instale.
             Menu do operador: 5 toques rápidos no canto superior esquerdo.</span>
           </div>
+        </div>
+      </section>
+
+      <!-- AGENDA (Google) — uma conta do escritório, uma agenda por profissional -->
+      <section class="view cfg-view" id="view-agenda">
+        <div class="page-head"><div><h1>Agenda</h1><p class="page-sub">A IA marca direto na agenda de cada profissional, dentro da conta Google do escritório.</p></div></div>
+        <p class="agd-aviso" id="agd-aviso" role="status" hidden></p>
+
+        <div class="card agd-card">
+          <p class="card-title">Conta Google do escritório</p>
+          <p class="card-sub">Use uma conta do próprio escritório, como a da recepção. Os profissionais não precisam entrar na Mercs.</p>
+          <div class="wa-status-row"><span class="wa-status-dot" id="agd-dot"></span><span class="wa-status-text" id="agd-status">Verificando…</span><span class="wa-status-num" id="agd-email"></span></div>
+          <div class="agd-acoes">
+            <button type="button" class="btn-primary" id="agd-conectar" disabled>Conectar conta Google</button>
+            <button type="button" class="btn-secondary un-so-admin" id="agd-desconectar" hidden>Desconectar</button>
+          </div>
+          <div class="wa-privacy"><strong>O que a Mercs acessa.</strong> Só as agendas e a planilha que ela mesma cria. Na agenda pessoal dos profissionais, ela vê apenas se o horário está livre ou ocupado.</div>
+        </div>
+
+        <div class="card agd-card agd-conectado" hidden>
+          <div class="agd-topo">
+            <div><p class="card-title">Profissionais</p><p class="card-sub">Cada um recebe um convite por e-mail para ver as consultas na própria agenda.</p></div>
+            <button type="button" class="btn-primary" id="agd-novo">Adicionar profissional</button>
+          </div>
+          <form id="agd-form" class="agd-form" hidden novalidate>
+            <div class="agd-campos">
+              <label>Nome<input type="text" id="agd-f-nome" autocomplete="off" required></label>
+              <label>Especialidade (opcional)<input type="text" id="agd-f-esp" autocomplete="off"></label>
+              <label>E-mail do Google<input type="email" id="agd-f-email" autocomplete="off" inputmode="email"></label>
+              <label>Duração do atendimento (min)<input type="number" id="agd-f-dur" min="5" max="480" step="5" value="60"></label>
+            </div>
+            <fieldset class="agd-semana"><legend>Horários de atendimento</legend><div id="agd-dias"></div></fieldset>
+            <label class="agd-check"><input type="checkbox" id="agd-f-pessoal" checked><span>Não marcar quando a agenda pessoal estiver ocupada. O profissional precisa compartilhar o “livre/ocupado” com a conta do escritório.</span></label>
+            <label class="agd-check"><input type="checkbox" id="agd-f-ativo" checked><span>Atendendo: a IA pode marcar com este profissional.</span></label>
+            <p class="agd-erro" id="agd-erro" role="alert" hidden></p>
+            <div class="agd-acoes"><button type="submit" class="btn-primary" id="agd-salvar">Salvar profissional</button><button type="button" class="btn-secondary" id="agd-cancelar">Cancelar</button></div>
+          </form>
+          <div id="agd-lista"></div>
+          <div class="agd-acoes un-so-admin"><button type="button" class="btn-secondary" id="agd-testar" hidden>Testar acesso às agendas</button></div>
+        </div>
+
+        <div class="card agd-card agd-conectado" hidden>
+          <p class="card-title">Agendamento e confirmação</p>
+          <div class="settings-row"><div class="settings-row-text"><p class="s-title">A IA pode agendar</p><p class="s-desc">Vale nos canais do tipo Atendimento.</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="agd-c-ativo" aria-label="A IA pode agendar"><span class="toggle-slider"></span></label></div>
+          <div class="settings-row"><div class="settings-row-text"><p class="s-title">Confirmar um dia útil antes</p><p class="s-desc">Mensagem no WhatsApp com Confirmar, Remarcar e Cancelar. A Meta pode cobrar o envio do cliente.</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="agd-c-conf" aria-label="Confirmar um dia útil antes"><span class="toggle-slider"></span></label></div>
+          <div class="agd-campos" style="margin-top:14px;">
+            <label>Horário do envio<input type="time" id="agd-c-hora" value="09:00"></label>
+            <label>Antecedência mínima (min)<input type="number" id="agd-c-ant" min="0" step="15" value="120"></label>
+            <label>Agendar até (dias à frente)<input type="number" id="agd-c-jan" min="1" max="365" value="60"></label>
+          </div>
+          <div class="agd-acoes"><button type="button" class="btn-primary" id="agd-c-salvar">Salvar regras</button><button type="button" class="btn-secondary un-so-admin" id="agd-modelo">Enviar modelo para a Meta</button></div>
+        </div>
+
+        <div class="card agd-card agd-conectado" hidden>
+          <p class="card-title">Feriados locais e recessos</p>
+          <p class="card-sub">Os nacionais já estão incluídos. Cadastre os estaduais, os municipais e os dias em que o escritório não atende.</p>
+          <div id="agd-feriados"></div>
+          <form id="agd-fer-form" class="agd-campos un-so-admin"><label>Data<input type="date" id="agd-fer-data" required></label><label>Nome<input type="text" id="agd-fer-nome" required maxlength="80"></label><button type="submit" class="btn-secondary">Adicionar</button></form>
+        </div>
+
+        <div class="card agd-card agd-conectado" hidden>
+          <p class="card-title">Planilha de clientes</p>
+          <p class="card-sub">A Mercs cria uma planilha na conta do escritório e atualiza a linha de cada pessoa quando ela marca, remarca ou cancela.</p>
+          <div class="agd-acoes"><button type="button" class="btn-primary" id="agd-planilha">Criar planilha</button><a class="btn-secondary agd-link" id="agd-planilha-link" target="_blank" rel="noopener" hidden>Abrir planilha</a></div>
         </div>
       </section>
 
@@ -4378,6 +4478,7 @@ function switchView(name){
   if(name==='orientacoes'){ carregarOrientacoes(); }
   unCarregarTela(name);
   if(name==='perfil'){ carregarPerfil(); }
+  if(name==='agenda'){ carregarAgenda(); }
   if(name==='conta-dados'){ carregarLogo(); }
   iaDiagUpdateVisibility(name);
 }
@@ -9586,6 +9687,159 @@ const RCB = (function(){
 })();
 window.RCB=RCB;
 
+
+/* ===================== AGENDA (Google) ===================== */
+const AGD_DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const agd=id=>document.getElementById('agd-'+id);
+let agdProfs=[], agdEditando=null, agdPedido=0;
+
+async function agdChamar(action, dados){
+  const {data, error}=await sb.functions.invoke('google-agenda', {body:{...dados, action, company_id:empresaAlvo()}});
+  if(error){
+    let msg='Não foi possível concluir. Tente de novo.';
+    try{ const c=await error.context.json(); if(c&&c.error) msg=c.error; }catch(_e){ /* sem detalhe */ }
+    throw new Error(msg);
+  }
+  return data;
+}
+/* Trava o botão durante o pedido, para um toque duplo não criar duas agendas. */
+async function agdBotao(btn, textoOcupado, fn){
+  const antes=btn.textContent; btn.disabled=true; btn.textContent=textoOcupado;
+  try{ await fn(); }catch(e){ showToast(e.message); }
+  finally{ btn.disabled=false; if(btn.textContent===textoOcupado) btn.textContent=antes; }
+}
+
+async function carregarAgenda(){
+  const pedido=++agdPedido, empresa=empresaAlvo();
+  agd('aviso').hidden=true; agd('form').hidden=true;
+  let d;
+  try{ d=await agdChamar('status'); }
+  catch(e){ if(pedido!==agdPedido) return; agd('status').textContent='Agenda indisponível'; agd('aviso').textContent='Não foi possível carregar a agenda: '+e.message; agd('aviso').hidden=false; return; }
+  const {data:fer}=await sb.from('feriados').select('id, data, nome').eq('company_id', empresa).order('data');
+  if(pedido!==agdPedido || empresa!==empresaAlvo()) return; // trocou de cliente enquanto carregava
+  const st=d.conta ? d.conta.status : 'desconectado', ok=st==='conectado';
+  agd('dot').className='wa-status-dot '+(ok?'conectado':st==='reautorizar'?'aguardando_qr':'desconectado');
+  agd('status').textContent=ok?'Conta conectada':st==='reautorizar'?'Conecte a conta de novo':'Conta não conectada';
+  agd('email').textContent=(d.conta&&d.conta.email)||'';
+  agd('conectar').hidden=ok; agd('conectar').disabled=!d.disponivel; agd('desconectar').hidden=!ok;
+  if(!d.disponivel){ agd('aviso').textContent='A integração com o Google ainda está em preparação. A conexão será liberada em breve.'; agd('aviso').hidden=false; }
+  else if(st==='reautorizar'){ agd('aviso').textContent='O Google encerrou a autorização desta conta. A IA não agenda até você conectar de novo.'; agd('aviso').hidden=false; }
+  document.querySelectorAll('.agd-conectado').forEach(c=>{ c.hidden=!ok; });
+  agdProfs=d.profissionais||[]; agdRenderProfs();
+  const c=d.config||{};
+  agd('c-ativo').checked=!!c.ativo; agd('c-conf').checked=c.confirmacao_ativa!==false;
+  agd('c-hora').value=(c.confirmacao_hora||'09:00').slice(0,5); agd('c-ant').value=c.antecedencia_min??120; agd('c-jan').value=c.janela_dias??60;
+  const url=d.conta&&d.conta.planilha_url;
+  agd('planilha').hidden=!!url; agd('planilha-link').hidden=!url; if(url) agd('planilha-link').href=url;
+  agdRenderFeriados(fer||[]);
+}
+
+function agdRenderProfs(teste){
+  agd('testar').hidden=!agdProfs.length;
+  agd('lista').innerHTML=agdProfs.length ? agdProfs.map(p=>{
+    const t=teste&&teste.find(x=>x.id===p.id), dias=Object.keys(p.horarios||{}).filter(k=>(p.horarios[k]||[]).length).map(k=>AGD_DIAS[k].slice(0,3)).join(', ');
+    let sit=''; 
+    if(t) sit=!t.consultas?'<br><span class="ruim">A agenda de consultas não respondeu. Salve o cadastro de novo.</span>'
+      : t.pessoal===false?'<br><span class="ruim">A agenda pessoal ainda não foi compartilhada com a conta do escritório.</span>'
+      : '<br><span>Acesso funcionando.</span>';
+    return `<div class="agd-prof"><div><b>${escapeHtml(p.nome)}${p.ativo?'':' (pausado)'}</b><span>${escapeHtml([p.especialidade, p.duracao_min+' min', dias||'sem horários'].filter(Boolean).join(' · '))}</span>${sit}</div><button type="button" class="btn-secondary" data-prof="${escapeHtml(p.id)}" aria-label="Editar ${escapeHtml(p.nome)}">Editar</button></div>`;
+  }).join('') : '<p class="agd-vazio">Nenhum profissional ainda. Adicione o primeiro para a IA poder agendar.</p>';
+}
+function agdRenderFeriados(lista){
+  agd('feriados').innerHTML=lista.length ? lista.map(f=>`<div class="agd-prof"><div><b>${escapeHtml(f.nome)}</b><span>${escapeHtml(f.data.split('-').reverse().join('/'))}</span></div><button type="button" class="btn-secondary" data-fer="${escapeHtml(f.id)}" aria-label="Remover ${escapeHtml(f.nome)}">Remover</button></div>`).join('') : '<p class="agd-vazio">Nenhum feriado local cadastrado.</p>';
+}
+
+function agdAbrirForm(p){
+  agdEditando=p||null;
+  agd('f-nome').value=p?p.nome:''; agd('f-esp').value=(p&&p.especialidade)||''; agd('f-email').value=(p&&p.email)||''; agd('f-dur').value=p?p.duracao_min:60;
+  agd('f-pessoal').checked=p?p.checar_agenda_pessoal:true; agd('f-ativo').checked=p?p.ativo:true;
+  const padrao=[['08:00','12:00'],['13:30','18:00']];
+  agd('dias').innerHTML=[1,2,3,4,5,6,0].map(d=>{
+    const salvo=p?(p.horarios||{})[d]||[]:(d>=1&&d<=5?padrao:[]), f=i=>salvo[i]||['',''];
+    const campo=(i,j,r)=>`<input type="time" data-i="${i}" data-j="${j}" value="${escapeHtml(f(i)[j])}" aria-label="${AGD_DIAS[d]}, ${r}">`;
+    return `<div class="agd-dia" data-dia="${d}"><label><input type="checkbox" ${salvo.length?'checked':''}><span>${AGD_DIAS[d]}</span></label><div class="agd-faixa">${campo(0,0,'início do primeiro período')} às ${campo(0,1,'fim do primeiro período')}</div><div class="agd-faixa">${campo(1,0,'início do segundo período')} às ${campo(1,1,'fim do segundo período')}</div></div>`;
+  }).join('');
+  agd('erro').hidden=true; agd('form').hidden=false; agd('f-nome').focus();
+}
+/* Lê a semana da tela; devolve {erro} com o dia que precisa de ajuste. */
+function agdLerSemana(){
+  const horarios={};
+  for(const el of agd('dias').querySelectorAll('.agd-dia')){
+    if(!el.querySelector('input[type=checkbox]').checked) continue;
+    const v=(i,j)=>el.querySelector(`input[data-i="${i}"][data-j="${j}"]`).value, nome=AGD_DIAS[el.dataset.dia];
+    const faixas=[0,1].map(i=>[v(i,0),v(i,1)]).filter(f=>f[0]||f[1]);
+    if(!faixas.length) return {erro:nome+': informe o horário ou desmarque o dia.'};
+    if(faixas.some(f=>!f[0]||!f[1]||f[0]>=f[1])) return {erro:nome+': confira o início e o fim.'};
+    if(faixas.length===2 && faixas[0][1]>faixas[1][0]) return {erro:nome+': os dois períodos estão sobrepostos.'};
+    horarios[el.dataset.dia]=faixas;
+  }
+  return Object.keys(horarios).length ? {horarios} : {erro:'Marque ao menos um dia de atendimento.'};
+}
+
+agd('novo').addEventListener('click', ()=>agdAbrirForm(null));
+agd('cancelar').addEventListener('click', ()=>{ agd('form').hidden=true; });
+agd('lista').addEventListener('click', e=>{ const b=e.target.closest('[data-prof]'); if(b) agdAbrirForm(agdProfs.find(p=>p.id===b.dataset.prof)); });
+agd('form').addEventListener('submit', e=>{
+  e.preventDefault();
+  const sem=agdLerSemana(), dur=Number(agd('f-dur').value), email=agd('f-email');
+  const erro=!agd('f-nome').value.trim()?'Informe o nome do profissional.':!email.checkValidity()?'Confira o e-mail.':!Number.isInteger(dur)||dur<5||dur>480?'A duração deve ficar entre 5 e 480 minutos.':sem.erro;
+  if(erro){ agd('erro').textContent=erro; agd('erro').hidden=false; return; }
+  agd('erro').hidden=true;
+  agdBotao(agd('salvar'), 'Salvando…', async()=>{
+    await agdChamar('salvar_profissional', {id:agdEditando&&agdEditando.id, nome:agd('f-nome').value, especialidade:agd('f-esp').value, email:email.value, duracao_min:dur,
+      horarios:sem.horarios, checar_agenda_pessoal:agd('f-pessoal').checked, ativo:agd('f-ativo').checked});
+    showToast('Profissional salvo.'); await carregarAgenda();
+  });
+});
+agd('conectar').addEventListener('click', ()=>{
+  const aba=window.open('', '_blank'); // abre já no toque: depois do pedido, o navegador bloquearia
+  agdBotao(agd('conectar'), 'Abrindo o Google…', async()=>{
+    try{ const {url}=await agdChamar('conectar'); if(aba) aba.location=url; else location.href=url; }
+    catch(e){ if(aba) aba.close(); throw e; }
+  });
+});
+/* A autorização acontece em outra aba: ao voltar para cá, atualiza a situação. */
+window.addEventListener('focus', ()=>{
+  if(document.getElementById('view-agenda').classList.contains('active') && !agd('conectar').hidden && agd('form').hidden) carregarAgenda();
+});
+agd('desconectar').addEventListener('click', ()=>{
+  if(!confirm('Desconectar a conta Google? A IA para de agendar e as confirmações não são enviadas. As agendas continuam na conta do escritório.')) return;
+  agdBotao(agd('desconectar'), 'Desconectando…', async()=>{ await agdChamar('desconectar'); await carregarAgenda(); });
+});
+agd('testar').addEventListener('click', ()=>agdBotao(agd('testar'), 'Testando…', async()=>{ agdRenderProfs((await agdChamar('testar')).profissionais); }));
+agd('planilha').addEventListener('click', ()=>agdBotao(agd('planilha'), 'Criando…', async()=>{ await agdChamar('criar_planilha'); showToast('Planilha criada.'); await carregarAgenda(); }));
+agd('modelo').addEventListener('click', ()=>agdBotao(agd('modelo'), 'Enviando…', async()=>{ await agdChamar('criar_modelo'); showToast('Modelo enviado. A Meta precisa aprovar antes do primeiro envio.'); }));
+agd('c-salvar').addEventListener('click', ()=>{
+  const ant=Number(agd('c-ant').value), jan=Number(agd('c-jan').value), hora=agd('c-hora').value;
+  if(!hora || !Number.isInteger(ant) || ant<0 || !Number.isInteger(jan) || jan<1 || jan>365){ showToast('Confira o horário, a antecedência e o limite de dias.'); return; }
+  agdBotao(agd('c-salvar'), 'Salvando…', async()=>{
+    const {error}=await sb.from('agenda_config').upsert({company_id:empresaAlvo(), ativo:agd('c-ativo').checked, confirmacao_ativa:agd('c-conf').checked,
+      confirmacao_hora:hora, antecedencia_min:ant, janela_dias:jan, updated_at:new Date().toISOString()}, {onConflict:'company_id'});
+    if(error) throw new Error('Não foi possível salvar as regras.');
+    showToast('Regras salvas. Valem para os próximos agendamentos.');
+  });
+});
+agd('fer-form').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const {error}=await sb.from('feriados').insert({company_id:empresaAlvo(), data:agd('fer-data').value, nome:agd('fer-nome').value.trim()});
+  if(error){ showToast(error.code==='23505'?'Essa data já está cadastrada.':'Não foi possível adicionar.'); return; }
+  e.target.reset(); await carregarAgenda();
+});
+agd('feriados').addEventListener('click', async e=>{
+  const b=e.target.closest('[data-fer]'); if(!b) return;
+  b.disabled=true;
+  const {error}=await sb.from('feriados').delete().eq('id', b.dataset.fer);
+  if(error){ b.disabled=false; showToast('Não foi possível remover.'); return; }
+  await carregarAgenda();
+});
+/* Volta da autorização do Google (aba aberta pelo botão Conectar). */
+(()=>{
+  const r=new URLSearchParams(location.search).get('google'); if(!r) return;
+  history.replaceState(null, '', location.pathname);
+  const msgs={ok:'Conta Google conectada. Você pode fechar esta aba e voltar ao painel.', expirou:'O tempo da autorização acabou. Conecte de novo.', recusado:'A autorização foi cancelada no Google.',
+    permissoes:'Faltou marcar uma permissão na tela do Google. Conecte de novo e deixe todas marcadas.', outra_conta:'Há agendamentos futuros na conta anterior. Conecte a mesma conta ou cancele esses agendamentos antes de trocar.'};
+  setTimeout(()=>showToast(msgs[r]||'Não foi possível conectar a conta Google. Tente de novo.'), 600);
+})();
 
 /* ===================== inicialização ===================== */
 showProductList();
